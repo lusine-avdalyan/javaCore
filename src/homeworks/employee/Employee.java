@@ -1,17 +1,19 @@
 package homeworks.employee;
 
+import java.util.Objects;
+
 public class Employee {
 
     private String name;
     private String surname;
     private String employeeID;
     private int salary;
-    private String company;
+    private Company company;
     private String position;
 
 
     public Employee(String name, String surname, String employeeID,
-                    int salary, String company, String position) {
+                    int salary, Company company, String position) {
 
         this.name = name;
         this.surname = surname;
@@ -38,9 +40,7 @@ public class Employee {
         return salary;
     }
 
-    public String getCompany() {
-        return company;
-    }
+    public Company getCompany() { return company;}
 
     public String getPosition() {
         return position;
@@ -63,10 +63,9 @@ public class Employee {
         this.salary = salary;
     }
 
-    public void setCompany(String company) {
+    public void setCompany(Company company) {
         this.company = company;
     }
-
     public void setPosition(String position) {
         this.position = position;
     }
@@ -83,16 +82,22 @@ public class Employee {
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof Employee)) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        Employee other = (Employee) obj;
 
-        return this.employeeID.equals(other.employeeID);
+        Employee employee = (Employee) obj;
+
+        return Objects.equals(employeeID, employee.employeeID);
     }
 
     @Override
     public int hashCode() {
-        return employeeID.hashCode();
+        return Objects.hash(employeeID);
     }
+
 }
