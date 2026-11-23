@@ -18,7 +18,7 @@ public class EmployeeDemo {
             System.out.println("Please input 2 for PRINT ALL EMPLOYEES");
             System.out.println("Please input 3 for SEARCH EMPLOYEE BY ID");
             System.out.println("Please input 4 for SEARCH EMPLOYEES BY COMPANY NAME");
-            System.out.println("Please input 5 for SEARCH EMPLOYEES BY MINIMUM SALARY");
+            System.out.println("Please input 5 for ADD COMPANY");
             System.out.println("Please input 6 for DELETE EMPLOYEE BY ID");
             System.out.println("Please input 7 for SEARCH COMPANY BY ID");
             System.out.println("Please input 8 for PRINT EMPLOYEES BY COMPANY ID");
@@ -28,7 +28,13 @@ public class EmployeeDemo {
             System.out.println("Please input 12 for CALCULATE TOTAL SALARY BY COMPANY ID");
             System.out.println("Please input 13 for FIND EMPLOYEE WITH HIGHEST SALARY");
             System.out.println("Please input 14 for DELETE COMPANY BY ID");
+            System.out.println("Please input 15 for PRINT ALL COMPANIES");
 
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please input a number.");
+                scanner.nextLine();
+                continue;
+            }
             int command = scanner.nextInt();
             scanner.nextLine();
 
@@ -123,6 +129,7 @@ public class EmployeeDemo {
                     company = new Company(companyId, companyName, industry, country);
 
                     companyStorage.add(company);
+                    break;
                 }
 
 
@@ -263,6 +270,10 @@ public class EmployeeDemo {
                         }
                     }
 
+                    break;
+                }
+
+                case 15: {companyStorage.printAll();
                     break;
                 }
             }
