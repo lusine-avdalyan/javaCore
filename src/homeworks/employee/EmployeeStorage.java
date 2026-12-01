@@ -1,5 +1,8 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.EmployeeNotFoundException;
+import homeworks.employee.exception.DuplicateEmployeeException;
+
 public class EmployeeStorage {
 
     private Employee[] employees;
@@ -10,12 +13,14 @@ public class EmployeeStorage {
         size = 0;
     }
 
-    public boolean add(Employee employee) {
+    public boolean add(Employee employee)
+            throws DuplicateEmployeeException {
 
         if (searchById(employee.getEmployeeID()) != null) {
-            System.out.println("Employee with ID "
-                    + employee.getEmployeeID() + " already exists.");
-            return false;
+            throw new DuplicateEmployeeException(
+                    "Employee with ID " + employee.getEmployeeID()
+                            + " already exists."
+            );
         }
 
         if (size == employees.length) {
@@ -168,5 +173,61 @@ public class EmployeeStorage {
         }
 
         return highestSalaryEmployee;
+    }
+
+    public Employee getById(String employeeID)
+            throws EmployeeNotFoundException {
+
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getEmployeeID().equals(employeeID)) {
+                return employees[i];
+            }
+        }
+
+        throw new EmployeeNotFoundException(
+                "Employee with ID " + employeeID + " not found."
+        );
+    }
+
+    public boolean hasEmployeesByStatus(EmployeeStatus status) {
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getStatus() == status) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void printByStatus(EmployeeStatus status) {
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getStatus() == status) {
+                System.out.println(
+                        employees[i].getEmployeeID() + " - "
+                                + employees[i].getName() + " "
+                                + employees[i].getSurname()
+                );
+            }
+        }
+    }
+
+    public boolean hasEmployeesByDepartment(Department department) {
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getDepartment() == department) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void printByDepartment(Department department) {
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getDepartment() == department) {
+                System.out.println(
+                        employees[i].getEmployeeID() + " - "
+                                + employees[i].getName() + " "
+                                + employees[i].getSurname()
+                );
+            }
+        }
     }
 }

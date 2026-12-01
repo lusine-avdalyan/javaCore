@@ -2,6 +2,11 @@ package homeworks.employee;
 
 import java.util.Scanner;
 
+import homeworks.employee.exception.EmployeeNotFoundException;
+import homeworks.employee.exception.CompanyNotFoundException;
+import homeworks.employee.exception.DuplicateEmployeeException;
+import homeworks.employee.exception.InvalidSalaryException;
+
 public class EmployeeDemo {
 
     public static void main(String[] args) {
@@ -35,6 +40,7 @@ public class EmployeeDemo {
                 scanner.nextLine();
                 continue;
             }
+
             int command = scanner.nextInt();
             scanner.nextLine();
 
@@ -44,7 +50,7 @@ public class EmployeeDemo {
                     System.out.println("Program finished.");
                     return;
 
-                case 1:
+                case 1: {
                     System.out.println("Please input employee name:");
                     String name = scanner.nextLine();
 
@@ -61,10 +67,13 @@ public class EmployeeDemo {
                     System.out.println("Please input employee company ID:");
                     String companyId = scanner.nextLine();
 
-                    Company company = companyStorage.getById(companyId);
+                    Company company;
 
-                    if (company == null) {
-                        System.out.println("Company with ID " + companyId + " not found.");
+                    try {
+                        company = companyStorage.findById(companyId);
+
+                    } catch (CompanyNotFoundException e) {
+                        System.out.println("Error: " + e.getMessage());
                         System.out.println("Please add the company first.");
                         break;
                     }
@@ -72,37 +81,55 @@ public class EmployeeDemo {
                     System.out.println("Please input employee position:");
                     String employeePosition = scanner.nextLine();
 
-                    Employee employee = new Employee(
-                            name,
-                            surname,
-                            employeeID,
-                            employeeSalary,
-                            company,
-                            employeePosition
-                    );
-                    boolean added = storage.add(employee);
+                    System.out.println("Please input employee department:");
+                    String departmentInput = scanner.nextLine();
 
-                    if (added) {
+                    try {
+                        Department department = Department.valueOf(departmentInput);
+
+                        Employee employee = new Employee(
+                                name, surname, employeeID,
+                                employeeSalary, company, employeePosition, department
+                        );
+
+                        storage.add(employee);
+
                         System.out.println("Employee successfully added!");
-                    }
-                    break;
 
-                case 2:
+                    } catch (InvalidSalaryException e) {
+                        System.out.println("Error: " + e.getMessage());
+
+                    } catch (DuplicateEmployeeException e) {
+                        System.out.println("Error: " + e.getMessage());
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid department!");
+                    }
+
+                    break;
+                }
+                case 2: {
                     storage.printAll();
                     break;
+                }
 
-                case 3:
+                case 3: {
                     System.out.println("Please input employee ID:");
                     String id = scanner.nextLine();
 
-                    Employee foundEmployee = storage.searchById(id);
-
-                    if (foundEmployee != null) {
+                    try {
+                        Employee foundEmployee = storage.getById(id);
                         System.out.println(foundEmployee);
-                    } else {
-                        System.out.println("Employee not found.");
+
+                    } catch (EmployeeNotFoundException e) {
+                        System.out.println("Error: " + e.getMessage());
                     }
+                    finally {
+                        System.out.println("Operation finished.");
+                    }
+
                     break;
+                }
 
                 case 4: {
                     System.out.println("Please input employee company:");
@@ -112,10 +139,9 @@ public class EmployeeDemo {
                     break;
                 }
 
-
                 case 5: {
                     System.out.println("Please input company ID:");
-                    companyId = scanner.nextLine();
+                    String companyId = scanner.nextLine();
 
                     System.out.println("Please input company name:");
                     String companyName = scanner.nextLine();
@@ -126,41 +152,43 @@ public class EmployeeDemo {
                     System.out.println("Please input company country:");
                     String country = scanner.nextLine();
 
-                    company = new Company(companyId, companyName, industry, country);
+                    Company company = new Company(
+                            companyId,
+                            companyName,
+                            industry,
+                            country
+                    );
 
                     companyStorage.add(company);
                     break;
                 }
 
-
-                case 6:
+                case 6: {
                     System.out.println("Please input employee ID:");
                     String employeeDelete = scanner.nextLine();
 
                     storage.deleteById(employeeDelete);
                     break;
-
-                default:
-                    System.out.println("Invalid command. Please try again.");
-                    break;
+                }
 
                 case 7: {
                     System.out.println("Please input company ID:");
                     String ID = scanner.nextLine();
 
-                    Company foundCompany = companyStorage.getById(ID);
-
-                    if (foundCompany != null) {
+                    try {
+                        Company foundCompany = companyStorage.findById(ID);
                         System.out.println(foundCompany);
-                    } else {
-                        System.out.println("Company not found.");
+
+                    } catch (CompanyNotFoundException e) {
+                        System.out.println("Error: " + e.getMessage());
                     }
+
                     break;
                 }
 
                 case 8: {
-                    System.out.println("Please input company Id:");
-                    companyId = scanner.nextLine();
+                    System.out.println("Please input company ID:");
+                    String companyId = scanner.nextLine();
 
                     storage.printByCompanyId(companyId);
                     break;
@@ -168,81 +196,97 @@ public class EmployeeDemo {
 
                 case 9: {
                     System.out.println("Please input employee ID:");
-                    employeeID = scanner.nextLine();
+                    String employeeID = scanner.nextLine();
 
-                    foundEmployee = storage.searchById(employeeID);
+                    Employee foundEmployee = storage.searchById(employeeID);
 
                     if (foundEmployee != null) {
                         System.out.println("Please input new company ID:");
                         String newCompanyId = scanner.nextLine();
 
-                        Company newCompany = companyStorage.getById(newCompanyId);
+                        try {
+                            Company newCompany =
+                                    companyStorage.findById(newCompanyId);
 
-                        if (newCompany != null) {
                             foundEmployee.setCompany(newCompany);
-                            System.out.println("Employee company successfully changed!");
-                        } else {
-                            System.out.println("Company not found.");
+
+                            System.out.println(
+                                    "Employee company successfully changed!"
+                            );
+
+                        } catch (CompanyNotFoundException e) {
+                            System.out.println("Error: " + e.getMessage());
                         }
 
                     } else {
                         System.out.println("Employee not found.");
                     }
+
                     break;
                 }
 
                 case 10: {
                     System.out.println("Please input employee ID:");
-                    employeeID = scanner.nextLine();
+                    String employeeID = scanner.nextLine();
 
-                    foundEmployee = storage.searchById(employeeID);
+                    Employee foundEmployee = storage.searchById(employeeID);
 
                     if (foundEmployee != null) {
                         System.out.println(foundEmployee.getCompany());
+
                     } else {
                         System.out.println("Employee not found.");
                     }
+
                     break;
                 }
 
                 case 11: {
                     System.out.println("Please input company ID:");
-                    companyId = scanner.nextLine();
+                    String companyId = scanner.nextLine();
 
                     int count = storage.countEmployeesByCompanyId(companyId);
-                    company = companyStorage.getById(companyId);
+                    Company company = companyStorage.getById(companyId);
 
                     if (company != null) {
                         System.out.println("Company: " + company.getName());
                         System.out.println("Employees count: " + count);
+
                     } else {
                         System.out.println("Company not found.");
                     }
+
                     break;
                 }
 
                 case 12: {
                     System.out.println("Please input company ID:");
-                    companyId = scanner.nextLine();
+                    String companyId = scanner.nextLine();
 
-                    int totalSalary = storage.calculateTotalSalaryByCompanyId(companyId);
-                    company = companyStorage.getById(companyId);
+                    int totalSalary =
+                            storage.calculateTotalSalaryByCompanyId(companyId);
+
+                    Company company = companyStorage.getById(companyId);
 
                     if (company != null) {
                         System.out.println("Company: " + company.getName());
                         System.out.println("Total salary: " + totalSalary);
+
                     } else {
                         System.out.println("Company not found.");
                     }
+
                     break;
                 }
 
                 case 13: {
-                    Employee highestSalaryEmployee = storage.findEmployeeWithHighestSalary();
+                    Employee highestSalaryEmployee =
+                            storage.findEmployeeWithHighestSalary();
 
                     if (highestSalaryEmployee != null) {
                         System.out.println("Employee with highest salary:");
                         System.out.println(highestSalaryEmployee);
+
                     } else {
                         System.out.println("No employees found.");
                     }
@@ -252,18 +296,23 @@ public class EmployeeDemo {
 
                 case 14: {
                     System.out.println("Please input company ID:");
-                    companyId = scanner.nextLine();
+                    String companyId = scanner.nextLine();
 
-                    company = companyStorage.getById(companyId);
+                    Company company = companyStorage.getById(companyId);
 
                     if (company == null) {
                         System.out.println("Company not found.");
+
                     } else {
-                        int count = storage.countEmployeesByCompanyId(companyId);
+                        int count =
+                                storage.countEmployeesByCompanyId(companyId);
 
                         if (count > 0) {
                             System.out.println("Cannot delete company.");
-                            System.out.println("Company has " + count + " employees.");
+                            System.out.println(
+                                    "Company has " + count + " employees."
+                            );
+
                         } else {
                             companyStorage.deleteById(companyId);
                             System.out.println("Company successfully deleted.");
@@ -273,10 +322,148 @@ public class EmployeeDemo {
                     break;
                 }
 
-                case 15: {companyStorage.printAll();
+                case 15: {
+                    companyStorage.printAll();
+                    break;
+                }
+
+                default: {
+                    System.out.println("Invalid command. Please try again.");
+                    break;
+                }
+
+                case 16: {
+                    System.out.println("Enter employee ID:");
+                    String employeeID = scanner.nextLine();
+
+                    try {
+                        Employee foundEmployee = storage.getById(employeeID);
+
+                        System.out.println("Current status: "
+                                + foundEmployee.getStatus());
+
+                        System.out.println("Enter new status:");
+                        String statusInput = scanner.nextLine();
+
+                        EmployeeStatus newStatus =
+                                EmployeeStatus.valueOf(statusInput);
+
+                        foundEmployee.setStatus(newStatus);
+
+                        System.out.println("Employee status successfully updated.");
+
+                    } catch (EmployeeNotFoundException e) {
+                        System.out.println(e.getMessage());
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid status. Please enter a valid status.");
+                    }
+
+                    break;
+                }
+
+                case 17: {
+                    System.out.println("Enter status:");
+                    String statusInput = scanner.nextLine();
+
+                    try {
+                        EmployeeStatus status =
+                                EmployeeStatus.valueOf(statusInput);
+
+                        if (storage.hasEmployeesByStatus(status)) {
+                            System.out.println("Employees with status " + status + ":");
+                            storage.printByStatus(status);
+                        } else {
+                            System.out.println(
+                                    "No employees found with status " + status + "."
+                            );
+                        }
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid status. Please enter a valid status.");
+                    }
+
+                    break;
+                }
+
+                case 18: {
+                    System.out.println("Enter department:");
+                    String departmentInput = scanner.nextLine();
+
+                    try {
+                        Department department =
+                                Department.valueOf(departmentInput);
+
+                        if (storage.hasEmployeesByDepartment(department)) {
+                            System.out.println("Employees in " + department + ":");
+                            storage.printByDepartment(department);
+                        } else {
+                            System.out.println(
+                                    "No employees found in department " + department + "."
+                            );
+                        }
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(
+                                "Invalid department. Please enter a valid department."
+                        );
+                    }
+
+                    break;
+                }
+
+                case 19: {
+                    System.out.println("Enter employee ID:");
+                    String employeeID = scanner.nextLine();
+
+                    try {
+                        Employee foundEmployee = storage.getById(employeeID);
+
+                        System.out.println("Current salary: "
+                                + foundEmployee.getSalary());
+
+                        System.out.println("Enter new salary:");
+                        int newSalary = Integer.parseInt(scanner.nextLine());
+
+                        foundEmployee.setSalary(newSalary);
+
+                        System.out.println("Salary successfully updated.");
+
+                    } catch (EmployeeNotFoundException e) {
+                        System.out.println(e.getMessage());
+
+                    } catch (InvalidSalaryException e) {
+                        System.out.println("Error: " + e.getMessage());
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Please enter a valid number.");
+                    }
+
+                    break;
+                }
+
+                case 20: {
+                    System.out.println("Available statuses:");
+
+                    for (EmployeeStatus status : EmployeeStatus.values()) {
+                        System.out.println(status);
+                    }
+
+                    break;
+                }
+
+                case 21: {
+                    System.out.println("Available departments:");
+
+                    for (Department department : Department.values()) {
+                        System.out.println(department);
+                    }
+
                     break;
                 }
             }
         }
+
     }
 }
+

@@ -1,6 +1,8 @@
 package homeworks.employee;
 
 import java.util.Objects;
+import homeworks.employee.exception.InvalidSalaryException;
+import homeworks.employee.exception.EmployeeAlreadyFiredException;
 
 public class Employee {
 
@@ -10,17 +12,21 @@ public class Employee {
     private int salary;
     private Company company;
     private String position;
+    private EmployeeStatus status;
+    private Department department;
 
 
     public Employee(String name, String surname, String employeeID,
-                    int salary, Company company, String position) {
+                    int salary, Company company, String position, Department department) {
 
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
-        this.salary = salary;
+        setSalary(salary);
         this.company = company;
         this.position = position;
+        this.status = EmployeeStatus.ACTIVE;
+        this.department = department;
     }
 
 
@@ -40,10 +46,20 @@ public class Employee {
         return salary;
     }
 
-    public Company getCompany() { return company;}
+    public Company getCompany() {
+        return company;
+    }
 
     public String getPosition() {
         return position;
+    }
+
+    public EmployeeStatus getStatus() {
+        return status;
+    }
+
+    public Department getDepartment() {
+        return department;
     }
 
 
@@ -60,24 +76,59 @@ public class Employee {
     }
 
     public void setSalary(int salary) {
+
+        if (salary <= 0) {
+            throw new InvalidSalaryException(
+                    "Error: Salary must be greater than 0."
+            );
+        }
+
+        if (salary > MAX_SALARY) {
+            throw new InvalidSalaryException(
+                    "Error: Salary cannot exceed 10000000."
+            );
+        }
+
         this.salary = salary;
     }
 
     public void setCompany(Company company) {
         this.company = company;
     }
+
     public void setPosition(String position) {
         this.position = position;
     }
 
+    public void setStatus(EmployeeStatus status)
+            throws EmployeeAlreadyFiredException {
+
+        if (this.status == EmployeeStatus.FIRED
+                && status == EmployeeStatus.FIRED) {
+
+            throw new EmployeeAlreadyFiredException(
+                    "Error: Employee " + employeeID + " is already fired."
+            );
+        }
+
+        this.status = status;
+    }
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
     @Override
     public String toString() {
-        return "Name: " + name
-        +", Surname: " + surname
-                + ", EmployeeID: " + employeeID
-                + ", Salary: " + salary
-                + ", Company: " + company
-                + ", Position: " + position;
+        return "Employee{" +
+                "name=" + name +
+                ", surname=" + surname +
+                ", employeeID=" + employeeID +
+                ", salary=" + salary +
+                ", company=" + company +
+                ", position=" + position +
+                ", status=" + status +
+                ", department=" + department +
+                '}';
     }
 
     @Override
