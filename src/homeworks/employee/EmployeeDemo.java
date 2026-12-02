@@ -6,6 +6,7 @@ import homeworks.employee.exception.EmployeeNotFoundException;
 import homeworks.employee.exception.CompanyNotFoundException;
 import homeworks.employee.exception.DuplicateEmployeeException;
 import homeworks.employee.exception.InvalidSalaryException;
+import homeworks.employee.exception.EmployeeAlreadyFiredException;
 
 public class EmployeeDemo {
 
@@ -34,6 +35,12 @@ public class EmployeeDemo {
             System.out.println("Please input 13 for FIND EMPLOYEE WITH HIGHEST SALARY");
             System.out.println("Please input 14 for DELETE COMPANY BY ID");
             System.out.println("Please input 15 for PRINT ALL COMPANIES");
+            System.out.println("Please input 16 for CHANGE EMPLOYEE STATUS");
+            System.out.println("Please input 17 for PRINT EMPLOYEES BY STATUS");
+            System.out.println("Please input 18 for PRINT EMPLOYEES BY DEPARTMENT");
+            System.out.println("Please input 19 for CHANGE EMPLOYEE SALARY");
+            System.out.println("Please input 20 for PRINT AVAILABLE STATUSES");
+            System.out.println("Please input 21 for PRINT AVAILABLE DEPARTMENTS");
 
             if (!scanner.hasNextInt()) {
                 System.out.println("Invalid input. Please input a number.");

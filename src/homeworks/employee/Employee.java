@@ -76,16 +76,9 @@ public class Employee {
     }
 
     public void setSalary(int salary) {
-
         if (salary <= 0) {
             throw new InvalidSalaryException(
-                    "Error: Salary must be greater than 0."
-            );
-        }
-
-        if (salary > MAX_SALARY) {
-            throw new InvalidSalaryException(
-                    "Error: Salary cannot exceed 10000000."
+                    "Salary must be greater than 0."
             );
         }
 
