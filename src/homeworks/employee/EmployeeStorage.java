@@ -201,11 +201,7 @@ public class EmployeeStorage {
     public void printByStatus(EmployeeStatus status) {
         for (int i = 0; i < size; i++) {
             if (employees[i].getStatus() == status) {
-                System.out.println(
-                        employees[i].getEmployeeID() + " - "
-                                + employees[i].getName() + " "
-                                + employees[i].getSurname()
-                );
+                System.out.println(employees[i]);
             }
         }
     }
@@ -222,11 +218,7 @@ public class EmployeeStorage {
     public void printByDepartment(Department department) {
         for (int i = 0; i < size; i++) {
             if (employees[i].getDepartment() == department) {
-                System.out.println(
-                        employees[i].getEmployeeID() + " - "
-                                + employees[i].getName() + " "
-                                + employees[i].getSurname()
-                );
+                System.out.println(employees[i]);
             }
         }
     }
