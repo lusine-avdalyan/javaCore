@@ -1,5 +1,6 @@
-public enum Department {
+package homeworks.employee;
 
+public enum Department {
     ENGINEERING("Software Development"),
     HR("Human Resources"),
     SALES("Sales Department"),
@@ -12,6 +13,7 @@ public enum Department {
     Department(String description) {
         this.description = description;
     }
+
     public String getDescription() {
         return description;
     }

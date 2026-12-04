@@ -81,6 +81,11 @@ public class Employee {
                     "Salary must be greater than 0."
             );
         }
+        if (salary > 10_000_000) {
+            throw new InvalidSalaryException(
+                    "Salary cannot exceed 10,000,000."
+            );
+        }
 
         this.salary = salary;
     }
